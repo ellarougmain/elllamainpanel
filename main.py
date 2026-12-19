@@ -53,7 +53,7 @@ PAYLOAD_MAIN_FILE = Path("payload.lua")
 PAYLOAD_MOBILE_FILE = Path("payload_mobile.lua")
 PAYLOAD_SKIN_CHANGER_FILE = Path("payload_skin_changer.lua")
 PAYLOAD_MOBILE_SKIN_CHANGER_FILE = Path("payload_mobile_skin_changer.lua")
-PAYLOAD_HOOD_CUSTOMS_FILE = Path("payload_hood_customs.lua")
+PAYLOAD_HOOD_CUSTOMS_FILE = Path("payload_hoodcustom.lua")
 
 GREEN_PINK_GIF_URL = (
     "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2tldng3d3E3ZzljZnZnNzI1MXRmdWgzemhoMzAwbWRtdWg0d3NnMiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/LKPKf7kxekg3Wflogg/giphy.gif"
@@ -1676,7 +1676,7 @@ async def panel_cmd(
     await interaction.response.send_message(embed=build_panel_embed(), view=SnowPanelView())
 
 
-@bot.tree.command(name="setpanelaccess", description="configure owner id, main role id, mobile role id, skin changer roles, hood customs role, and owner role")
+@bot.tree.command(name="setpanelaccess", description="set owner ids and the roles allowed to use each panel script")
 async def setpanelaccess_cmd(
     interaction: discord.Interaction,
     owner_ids: str | None = None,
