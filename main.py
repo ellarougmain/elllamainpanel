@@ -895,6 +895,20 @@ class ScriptBot(discord.Client):
 bot = ScriptBot()
 
 
+@bot.tree.error
+async def on_app_command_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+    original = getattr(error, "original", error)
+    traceback.print_exception(type(original), original, original.__traceback__)
+    msg = f"something went wrong: `{type(original).__name__}: {original}`"
+    try:
+        if interaction.response.is_done():
+            await interaction.followup.send(msg, ephemeral=True)
+        else:
+            await interaction.response.send_message(msg, ephemeral=True)
+    except Exception:
+        pass
+
+
 def _sync_access_from_db() -> None:
     global OWNER_IDS, OWNER_ROLE_IDS, PANEL_ROLE_IDS, MOBILE_ROLE_IDS, SKIN_CHANGER_ROLE_IDS, MOBILE_SKIN_CHANGER_ROLE_IDS, HOOD_CUSTOMS_ROLE_IDS
     saved = db.get("access")
