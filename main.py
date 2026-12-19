@@ -53,7 +53,7 @@ PAYLOAD_MAIN_FILE = Path("payload.lua")
 PAYLOAD_MOBILE_FILE = Path("payload_mobile.lua")
 PAYLOAD_SKIN_CHANGER_FILE = Path("payload_skin_changer.lua")
 PAYLOAD_MOBILE_SKIN_CHANGER_FILE = Path("payload_mobile_skin_changer.lua")
-PAYLOAD_HOOD_CUSTOMS_FILE = Path("payload_hoodcustom.lua")
+PAYLOAD_HOOD_CUSTOMS_FILE = Path("payload_hood_customs.lua")
 
 GREEN_PINK_GIF_URL = (
     "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2tldng3d3E3ZzljZnZnNzI1MXRmdWgzemhoMzAwbWRtdWg0d3NnMiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/LKPKf7kxekg3Wflogg/giphy.gif"
@@ -1221,10 +1221,10 @@ def build_panel_embed(
 ) -> discord.Embed:
     embed = discord.Embed(
         description=(
-            "꧁⎝ 𓆩༺✧༻𓆪 ⎠꧂\n"
-            "- ꒰১ ໒꒱ 𝐰𝐞𝐥𝐜𝐨𝐦𝐞 𝐭𝐨 𝐞𝐥𝐥𝐚 𝐩𝐚𝐧𝐞𝐥\n"
-            "-   ⋆˚࿔  pick a build button below to open your main script ! 🩷\n"
-            "- 🩷 register  ˖  🎀 get key ˖ 🌸 get script ˖ 💗 reset hwid\n\n"
+            "⎝ 𓆩༺✧༻𓆪 ⎠꧂\n"
+            "* ꒰১ ໒꒱ 𝐰𝐞𝐥𝐜𝐨𝐦𝐞 𝐭𝐨 𝐞𝐥𝐥𝐚 𝐩𝐚𝐧𝐞𝐥\n"
+            "* ⋆˚࿔ ᴘɪᴄᴋ ᴀ ʙᴜɪʟᴅ ʙᴜᴛᴛᴏɴ ʙᴇʟᴏᴡ ᴛᴏ ᴏᴘᴇɴ ʏᴏᴜʀ ᴍᴀɪɴ ꜱᴄʀɪᴘᴛ ! <:pink:1583474612182978630>\n"
+            "* <:pink:1583474612182978630> ʀᴇɢɪꜱᴛᴇʀ ˖ <:bow:1583474597716561921> ɢᴇᴛ ᴋᴇʏ ˖ <:flower:1583474567559778405> ɢᴇᴛ ꜱᴄʀɪᴘᴛ ˖ <:pink:1583474612182978630> ʀᴇꜱᴇᴛ ʜᴡɪᴅ\n\n"
             "⊹₊˚‧︵‿₊୨୧₊‿︵‧˚₊⊹"
         ),
         color=WHITE_COLOR,
@@ -1243,6 +1243,37 @@ def build_category_menu_embed(variant: str = "main") -> discord.Embed:
         "main": "main",
     }
     label = label_map[v]
+
+    if v == "hood_customs":
+        pink = "<:pink:1583474612182978630>"
+        bow = "<:bow:1583474597716561921>"
+        flower = "<:flower:1583474567559778405>"
+        embed = discord.Embed(
+            title=f"₊˚ʚ {pink} 𝑬𝑳𝑳𝑨 // 𝑯𝑶𝑶𝑫 𝑪𝑼𝑺𝑻𝑶𝑴𝑺 {bow} ɞ˚₊",
+            description=(
+                f"{flower} 𝑯𝑶𝑶𝑫 𝑪𝑼𝑺𝑻𝑶𝑴𝑺 — 𝑴𝑬𝑵𝑼 {pink}\n"
+                "╭────────────── ⋆♡⋆ ──────────────╮\n"
+                f"{bow} ᴜꜱᴇ ᴛʜᴇ ʙᴜᴛᴛᴏɴꜱ ʙᴇʟᴏᴡ ᴛᴏ ᴍᴀɴᴀɢᴇ\n"
+                "ʏᴏᴜʀ ᴀᴄᴄᴏᴜɴᴛ, ᴋᴇʏ, ꜱᴄʀɪᴘᴛ, ᴏʀ ʜᴡɪᴅ.\n"
+                "╰────────────── ⋆♡⋆ ──────────────╯"
+            ),
+            color=PINK_SOFT_COLOR,
+        )
+        embed.set_thumbnail(url=PANEL_CUTE_GIF_URL)
+        embed.add_field(name=f"{pink} 𝟎𝟏 — 𝑹𝑬𝑮𝑰𝑺𝑻𝑬𝑹", value="╰┈➤ Create your account with a username and password to receive your `ELLA-...` key.", inline=False)
+        embed.add_field(name=f"{bow} 𝟎𝟐 — 𝑮𝑬𝑻 𝑲𝑬𝒀", value="╰┈➤ Verify your username and password to view your personal key.", inline=False)
+        embed.add_field(name=f"{flower} 𝟎𝟑 — 𝑮𝑬𝑻 𝑺𝑪𝑹𝑰𝑷𝑻", value="╰┈➤ Verify your login and key to receive your Hood Customs loader script.", inline=False)
+        embed.add_field(name=f"{pink} 𝟎𝟒 — 𝑹𝑬𝑺𝑬𝑻 𝑯𝑾𝑰𝑫", value="╰┈➤ Reset your bound HWID when switching to a new device.", inline=False)
+        embed.add_field(
+            name="╭────────────── ⋆♡⋆ ──────────────╮",
+            value=(
+                f"{bow} 𝑬𝑳𝑳𝑨 ~ 𝑯𝑶𝑶𝑫 𝑪𝑼𝑺𝑻𝑶𝑴𝑺 {flower}\n"
+                "ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴜꜱɪɴɢ ᴇʟʟᴀ ʜᴏᴏᴅ ᴄᴜꜱᴛᴏᴍꜱ.\n"
+                "╰────────────── ⋆♡⋆ ──────────────╯"
+            ),
+            inline=False,
+        )
+        return embed
 
     embed = discord.Embed(
         title=f"₊˚ʚ 🩷 {_cute_font('ella')} // {_cute_font(label)} 🎀 ɞ˚₊",
@@ -1676,7 +1707,7 @@ async def panel_cmd(
     await interaction.response.send_message(embed=build_panel_embed(), view=SnowPanelView())
 
 
-@bot.tree.command(name="setpanelaccess", description="set owner ids and the roles allowed to use each panel script")
+@bot.tree.command(name="setpanelaccess", description="configure owner id, main role id, mobile role id, skin changer roles, hood customs role, and owner role")
 async def setpanelaccess_cmd(
     interaction: discord.Interaction,
     owner_ids: str | None = None,
