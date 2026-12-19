@@ -1721,7 +1721,7 @@ async def panel_cmd(
     await interaction.response.send_message(embed=build_panel_embed(), view=SnowPanelView())
 
 
-@bot.tree.command(name="setpanelaccess", description="configure owner id, main role id, mobile role id, skin changer roles, hood customs role, and owner role")
+@bot.tree.command(name="setpanelaccess", description="configure owner ids, panel access roles (main, mobile, skin changer, hood customs), and owner role")
 async def setpanelaccess_cmd(
     interaction: discord.Interaction,
     owner_ids: str | None = None,
